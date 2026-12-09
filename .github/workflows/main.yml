@@ -56,3 +56,4 @@ jobs:
             **/data/*.db*
             **/data/backups/**
             **/storage/**
+            **/tests/**
