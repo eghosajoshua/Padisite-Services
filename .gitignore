@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build output
+app/dist/
+
+# Local environment files
+**/.env
+**/.env.*
+!**/.env.example
+
+# SFTP configs contain connection credentials
+**/.vscode/sftp.json
+
+# Runtime data and backups
+server/data/*.db*
+server/data/backups/
+server/storage/
+
+# macOS metadata
+.DS_Store

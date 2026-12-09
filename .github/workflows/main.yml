@@ -1,0 +1,58 @@
+name: Deploy PadiSite to Namecheap
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Build and deploy PadiSite
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get latest code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Install client dependencies
+        working-directory: app
+        run: npm ci
+
+      - name: Build client
+        working-directory: app
+        run: npm run build
+
+      - name: Deploy client build
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: app/dist/
+          server-dir: /dist/
+
+      - name: Deploy server
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: server/
+          server-dir: /server/
+          exclude: |
+            **/.git*
+            **/.DS_Store
+            **/.env
+            **/.env.example
+            **/node_modules/**
+            **/data/*.db*
+            **/data/backups/**
+            **/storage/**

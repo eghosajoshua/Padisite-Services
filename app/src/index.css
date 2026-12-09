@@ -1,0 +1,472 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    /* A deeper sage canvas keeps white cards distinct and cuts the near-white glare. */
+    --c-paper: 216 225 222;
+    --c-surface: 255 255 255;
+    --c-ink: 18 32 31;
+    --c-mute: 78 94 92;
+    --c-line: 204 214 211;
+    --c-brand: 14 107 99;
+    --c-brand-dark: 10 82 76;
+    --c-brand-soft: 214 234 231;
+    --c-accent: 251 220 128;
+  }
+  .dark {
+    color-scheme: dark;
+    --c-paper: 12 20 19;
+    --c-surface: 21 33 32;
+    --c-ink: 246 251 250;
+    --c-mute: 186 202 199;
+    --c-line: 52 70 68;
+    --c-brand: 31 138 128;
+    --c-brand-dark: 23 111 103;
+    --c-brand-soft: 22 52 49;
+    --c-accent: 251 220 128;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-feature-settings:
+      "kern" 1,
+      "liga" 1;
+    font-weight: 500;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+  }
+  /* Soft brand tint adds depth without competing with primary content. */
+  :root:not(.dark) body {
+    background-image: linear-gradient(
+      180deg,
+      rgb(var(--c-brand) / 0.07),
+      transparent 420px
+    );
+    background-repeat: no-repeat;
+  }
+  /* Icons must never be squeezed by flex/grid siblings */
+  svg {
+    flex-shrink: 0;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    letter-spacing: -0.022em;
+    line-height: 1.15;
+  }
+  h1 {
+    font-weight: 800;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+  ::selection {
+    background: rgb(14 107 99 / 0.2);
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+    outline-style: solid;
+    outline-color: rgb(var(--c-accent));
+    border-radius: 10px;
+  }
+  /* Modern form focus: brand border + soft ring */
+  input:not([type="checkbox"]):not([type="radio"]):focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: #0e6b63;
+    box-shadow: 0 0 0 4px rgb(14 107 99 / 0.14);
+  }
+  input,
+  select,
+  textarea {
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease,
+      background-color 0.15s ease;
+  }
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Shared card style gets a soft, layered elevation */
+.rounded-card.bg-surface {
+  box-shadow:
+    0 1px 2px rgb(18 32 31 / 0.06),
+    0 10px 30px -12px rgb(18 32 31 / 0.18);
+}
+/* Light mode: the faint /60 and /70 borders vanish against the canvas, so use the full line colour */
+:root:not(.dark) .border-line\/40,
+:root:not(.dark) .border-line\/60,
+:root:not(.dark) .border-line\/70 {
+  border-color: rgb(var(--c-line));
+}
+/* Light mode: inputs get a faint tint so they stand out from the white card they sit on (white again on focus) */
+:root:not(.dark)
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(
+    [type="file"]
+  ),
+:root:not(.dark) select,
+:root:not(.dark) textarea {
+  background-color: rgb(245 248 247);
+}
+:root:not(.dark) input:not([type="checkbox"]):not([type="radio"]):focus,
+:root:not(.dark) select:focus,
+:root:not(.dark) textarea:focus {
+  background-color: #fff;
+}
+/* Clickable cards: gentle lift */
+a.rounded-card.bg-surface,
+button.rounded-card.bg-surface {
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+/* Touch screens keep :hover "stuck" after a tap, which makes cards jump; only lift with a real pointer */
+@media (hover: hover) and (pointer: fine) {
+  a.rounded-card.bg-surface:hover,
+  button.rounded-card.bg-surface:hover {
+    transform: translateY(-4px);
+    border-color: rgb(var(--c-accent) / 0.5);
+    box-shadow:
+      0 24px 50px -20px rgb(18 32 31 / 0.25),
+      0 0 0 1px rgb(var(--c-accent) / 0.12);
+  }
+}
+
+/* Cards in a grid fade up one after another */
+main:not([data-dashboard]) .grid:not(.place-items-center) > * {
+  animation: fade-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+main:not([data-dashboard]) .grid:not(.place-items-center) > *:nth-child(2) {
+  animation-delay: 50ms;
+}
+main:not([data-dashboard]) .grid:not(.place-items-center) > *:nth-child(3) {
+  animation-delay: 100ms;
+}
+main:not([data-dashboard]) .grid:not(.place-items-center) > *:nth-child(4) {
+  animation-delay: 150ms;
+}
+main:not([data-dashboard]) .grid:not(.place-items-center) > *:nth-child(5) {
+  animation-delay: 200ms;
+}
+main:not([data-dashboard]) .grid:not(.place-items-center) > *:nth-child(6) {
+  animation-delay: 250ms;
+}
+main:not([data-dashboard]) .grid:not(.place-items-center) > *:nth-child(n + 7) {
+  animation-delay: 300ms;
+}
+
+/* Tables */
+tbody tr {
+  transition: background-color 0.15s ease;
+}
+table.two-tone tbody tr:nth-child(odd) td {
+  background-color: rgb(var(--c-surface));
+}
+table.two-tone tbody tr:nth-child(even) td {
+  background-color: rgb(var(--c-paper));
+}
+table.two-tone tbody tr:hover td {
+  background-color: rgb(var(--c-brand-soft) / 0.75);
+}
+
+tbody tr:hover {
+  background-color: rgb(var(--c-brand-soft) / 0.6);
+}
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.category-scrollbar {
+  scrollbar-color: #aebbb7 transparent;
+  scrollbar-width: thin;
+}
+.category-scrollbar::-webkit-scrollbar {
+  height: 6px;
+}
+.category-scrollbar::-webkit-scrollbar-track {
+  border-radius: 9999px;
+  background: transparent;
+}
+.category-scrollbar::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: #c2cdca;
+}
+.category-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #879792;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  a.rounded-card.bg-surface:hover,
+  button.rounded-card.bg-surface:hover {
+    transform: none;
+  }
+}
+
+/* Fixed-size boxes that wrap icons (avatars, badges, dots) must hold their size inside flex rows.
+   :where() keeps specificity at zero so utilities like flex-1 / shrink still win when used on purpose. */
+:where(.grid.place-items-center[class*="h-"][class*="w-"]) {
+  flex-shrink: 0;
+}
+
+/* ---------- Mobile type scale (<640px) ----------
+   Tailwind's text sizes are tuned for desktop. On phones we step each one down so headings and body
+   copy stop dominating the screen, while staying comfortably readable (body never goes below 13px,
+   captions never below 11.5px). Form controls keep 16px so iOS Safari doesn't zoom on focus. */
+@media (max-width: 639.98px) {
+  .text-xs {
+    font-size: 0.72rem;
+    line-height: 1.05rem;
+  }
+  .text-sm {
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+  }
+  .text-base:not(input):not(select):not(textarea) {
+    font-size: 0.9375rem;
+    line-height: 1.5rem;
+  }
+  .text-lg {
+    font-size: 1rem;
+    line-height: 1.45rem;
+  }
+  .text-xl {
+    font-size: 1.125rem;
+    line-height: 1.6rem;
+  }
+  .text-2xl {
+    font-size: 1.25rem;
+    line-height: 1.7rem;
+  }
+  .text-3xl {
+    font-size: 1.5rem;
+    line-height: 1.9rem;
+  }
+  .text-4xl {
+    font-size: 1.75rem;
+    line-height: 2.1rem;
+  }
+  .text-5xl {
+    font-size: 2rem;
+    line-height: 2.3rem;
+  }
+  .text-6xl {
+    font-size: 2.35rem;
+    line-height: 2.6rem;
+  }
+  .text-\[11px\] {
+    font-size: 10.5px;
+  }
+  .text-\[13px\] {
+    font-size: 12.5px;
+  }
+  .text-\[15px\] {
+    font-size: 14px;
+  }
+  h1 {
+    letter-spacing: -0.026em;
+  }
+  /* A grid with no explicit base columns sizes its single track to its widest child, which is what makes
+     pages scroll sideways on phones. Pin it to one shrinkable column. */
+  .grid:not([class*=" grid-cols-"]):not([class^="grid-cols-"]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Dark mode refinements ----------*/
+.dark ::selection {
+  background: rgb(45 170 158 / 0.35);
+}
+.dark .text-brand-dark {
+  color: #7fd6cc;
+}
+.dark .text-brand {
+  color: #55c2b6;
+}
+.dark input:not([type="checkbox"]):not([type="radio"]):focus,
+.dark select:focus,
+.dark textarea:focus {
+  border-color: #2daa9e;
+  box-shadow: 0 0 0 4px rgb(45 170 158 / 0.22);
+}
+.dark .rounded-card.bg-surface {
+  box-shadow: 0 2px 24px rgb(0 0 0 / 0.25);
+}
+.dark tbody tr:hover {
+  background-color: transparent;
+}
+.dark .shadow-card,
+.dark .shadow-md,
+.dark .shadow-lg,
+.dark .shadow-xl {
+  --tw-shadow-color: rgb(0 0 0 / 0.5);
+}
+.dark .category-scrollbar {
+  scrollbar-color: #3a4f4c transparent;
+}
+.dark .category-scrollbar::-webkit-scrollbar-thumb {
+  background: #3a4f4c;
+}
+.dark .category-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #55706c;
+}
+/* status colours */
+.dark .bg-red-50 {
+  background-color: rgb(127 29 29 / 0.28);
+}
+.dark .bg-amber-50,
+.dark .bg-amber-100 {
+  background-color: rgb(120 80 8 / 0.28);
+}
+.dark .bg-emerald-50 {
+  background-color: rgb(6 95 70 / 0.28);
+}
+.dark .bg-orange-100 {
+  background-color: rgb(124 45 18 / 0.3);
+}
+.dark .border-red-200,
+.dark .border-red-300 {
+  border-color: rgb(248 113 113 / 0.35);
+}
+.dark .border-amber-200 {
+  border-color: rgb(251 191 36 / 0.35);
+}
+.dark .border-emerald-200 {
+  border-color: rgb(52 211 153 / 0.35);
+}
+.dark .text-red-700,
+.dark .text-red-800,
+.dark .text-red-900 {
+  color: #fca5a5;
+}
+.dark .text-amber-700,
+.dark .text-amber-900,
+.dark .text-amber-950 {
+  color: #fcd34d;
+}
+.dark .text-emerald-800 {
+  color: #6ee7b7;
+}
+.dark .text-orange-600 {
+  color: #fdba74;
+}
+.dark .hover\:bg-red-100:hover {
+  background-color: rgb(127 29 29 / 0.45);
+}
+.dark .bg-red-100 {
+  background-color: rgb(127 29 29 / 0.4);
+}
+.dark .bg-red-700 {
+  background-color: #b91c1c;
+}
+/* smooth theme switch */
+html.theme-anim,
+html.theme-anim *,
+html.theme-anim *::before,
+html.theme-anim *::after {
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    fill 0.25s ease,
+    stroke 0.25s ease !important;
+}
+
+/* Brighter text in dark mode: opacity-reduced ink/mute utilities stay readable */
+.dark .text-ink\/85,
+.dark .text-ink\/80,
+.dark .text-ink\/75,
+.dark .text-ink\/70 {
+  color: rgb(var(--c-ink) / 0.94);
+}
+.dark .text-mute\/60,
+.dark .text-mute\/70,
+.dark .text-mute\/80 {
+  color: rgb(var(--c-mute) / 0.95);
+}
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: rgb(var(--c-mute) / 0.8);
+}
+.dark body {
+  color: rgb(var(--c-ink));
+}
+
+/* Collapsible panel animation (grid-rows trick) */
+.collapse-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.collapse-grid[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.collapse-grid > div {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ---------- Rate card: always light so print and screenshots look the same in either theme ---------- */
+.rate-sheet {
+  color-scheme: light;
+  --c-paper: 244 246 245;
+  --c-surface: 255 255 255;
+  --c-ink: 18 32 31;
+  --c-mute: 91 107 105;
+  --c-line: 221 227 225;
+  --c-brand: 14 107 99;
+  --c-brand-dark: 10 82 76;
+  --c-brand-soft: 227 240 238;
+  background: #fff;
+  color: rgb(18 32 31);
+}
+.dark .rate-sheet .text-brand {
+  color: rgb(14 107 99);
+}
+.dark .rate-sheet .text-brand-dark {
+  color: rgb(10 82 76);
+}
+.rate-sheet,
+.rate-sheet * {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  .rate-sheet {
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+  }
+  main .grid > * {
+    animation: none !important;
+  }
+}
