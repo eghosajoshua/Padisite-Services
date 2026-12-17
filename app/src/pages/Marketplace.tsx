@@ -139,41 +139,6 @@ export default function Marketplace() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:py-8">
-      <Link
-        to="/padi-mail"
-        className="group relative mb-5 flex flex-col gap-4 overflow-hidden rounded-xl bg-gradient-to-r from-[#12201F] via-brand-dark to-brand px-5 py-4 text-white shadow-lg transition-all hover:-translate-y-0.5 hover:shadow-xl sm:flex-row sm:items-center sm:justify-between sm:px-7"
-      >
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -right-10 -top-16 h-44 w-44 rounded-full bg-white/10 shrink-0"
-        />
-        <div className="relative flex items-center gap-4">
-          <span className="relative grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-yellow-400 text-[#12201F]">
-            <IconMail size={22} />
-            <span
-              aria-hidden
-              className="absolute -right-1 -top-1 h-3.5 w-3.5 animate-pulse rounded-full border-2 border-[#12201F] bg-emerald-400"
-            />
-          </span>
-          <div>
-            <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-yellow-300">
-              New · PadiMail
-            </p>
-            <p className="font-display text-base font-extrabold leading-snug sm:text-lg">
-              Own your customer list. Send bulk emails no ban can take away.
-            </p>
-          </div>
-        </div>
-        <span className="relative inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 self-start rounded-full bg-yellow-400 px-5 text-sm font-extrabold text-[#12201F] sm:self-auto">
-          See PadiMail
-          <span
-            aria-hidden
-            className="transition-transform group-hover:translate-x-1"
-          >
-            →
-          </span>
-        </span>
-      </Link>
       <section
         className="relative overflow-hidden rounded-xl border border-line/60 bg-surface px-6 py-9 shadow-card sm:px-10 sm:py-12 lg:flex lg:items-center lg:px-14 lg:py-10"
         style={{
@@ -299,6 +264,36 @@ export default function Marketplace() {
         </div>
       </section>
 
+      <Link
+        to="/padi-mail"
+        className="group relative isolate mt-4 flex flex-col gap-4 overflow-hidden rounded-xl border border-line bg-surface p-5 shadow-card transition-all hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-lg sm:flex-row sm:items-center sm:justify-between sm:px-7"
+      >
+        <div className="relative z-10 flex min-w-0 items-center gap-4">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand-dark">
+            <IconMail size={20} />
+          </span>
+          <div className="min-w-0">
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-brand">
+              PadiMail · Personal bulk email software
+            </p>
+            <p className="mt-1 font-display text-xl font-extrabold leading-snug sm:text-lg">
+              Send 500,000+ emails a month.
+            </p>
+            <p className="mt-1 text-sm leading-6 text-mute">
+              Your own bulk email platform, set up around your business.
+            </p>
+          </div>
+        </div>
+        <span className="relative z-10 inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 self-start rounded-full bg-brand px-5 text-sm font-bold text-white transition-colors group-hover:bg-brand-dark sm:self-auto">
+          Learn more
+          <span
+            aria-hidden
+            className="transition-transform group-hover:translate-x-1"
+          >
+            →
+          </span>
+        </span>
+      </Link>
       <DepositNotice className="mt-5" />
 
       {customOpen && (

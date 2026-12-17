@@ -161,12 +161,7 @@ export function PublicLayout() {
               Hosting
             </NavLink>
             <NavLink to="/padi-mail" className={link}>
-              <span className="inline-flex items-center gap-1.5">
-                PadiMail
-                <span className="rounded-full bg-yellow-400 px-1.5 py-px text-[10px] font-extrabold uppercase leading-4 tracking-wide text-[#12201F]">
-                  New
-                </span>
-              </span>
+              <span className="inline-flex items-center gap-1.5">PadiMail</span>
             </NavLink>
             <NavLink to="/find-request" className={link}>
               Find my request

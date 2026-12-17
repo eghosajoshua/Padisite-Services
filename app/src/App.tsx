@@ -230,9 +230,6 @@ function ScrollToTop() {
 }
 
 export default function App() {
-  alert(
-    "This is a demo version of Padisite. Some features may be disabled or limited.",
-  );
   const { user, loading: authLoading } = useAuth();
   const settings = useSettings();
   const location = useLocation();
