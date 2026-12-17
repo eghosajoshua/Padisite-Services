@@ -228,7 +228,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
             }
             aria-expanded={contactOpen}
             onClick={() => setContactOpen((open) => !open)}
-            className="grid h-14 w-14 place-items-center rounded-full bg-brand text-white shadow-lg transition-all duration-200 hover:-translate-y-1 hover:bg-brand-dark hover:shadow-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand shrink-0"
+            className="grid h-14 w-14 place-items-center rounded-full bg-signal text-[#12201F] shadow-[0_8px_24px_-6px_rgba(0,0,0,0.3)] transition-all duration-200 hover:-translate-y-1 hover:bg-yellow-300 hover:shadow-[0_12px_30px_-6px_rgba(0,0,0,0.4)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal shrink-0"
           >
             <svg
               width="25"
