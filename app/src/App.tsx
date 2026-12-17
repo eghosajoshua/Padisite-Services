@@ -17,6 +17,7 @@ import { RequireAuth, RequireStaff } from "./components/guards";
 import { useAuth } from "./context/AuthContext";
 import { useSettings } from "./context/SettingsContext";
 import Marketplace from "./pages/Marketplace";
+import PadiMail from "./pages/PadiMail";
 import StaticPage from "./pages/StaticPage";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/auth/Login";
@@ -229,6 +230,9 @@ function ScrollToTop() {
 }
 
 export default function App() {
+  alert(
+    "This is a demo version of Padisite. Some features may be disabled or limited.",
+  );
   const { user, loading: authLoading } = useAuth();
   const settings = useSettings();
   const location = useLocation();
@@ -293,6 +297,7 @@ export default function App() {
       <Routes>
         <Route element={<PublicLayout />}>
           <Route index element={<Marketplace />} />
+          <Route path="padi-mail" element={<PadiMail />} />
           <Route path="domains" element={<Domains />} />
           <Route path="hosting" element={<Hosting />} />
           <Route path=":categorySlug/:slug" element={<WebsiteDetail />} />
