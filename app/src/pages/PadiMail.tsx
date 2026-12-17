@@ -19,14 +19,14 @@ import { CustomRequestModal } from "../components/CustomRequestModal";
 import { WebsiteCard, WebsiteGridSkeleton } from "../components/WebsiteCard";
 import { useFetch } from "../hooks/useFetch";
 
-/** Details pre-filled in the request modal so the team instantly knows this is a PadiMail enquiry. */
-const PADIMAIL_PROJECT_TYPE = "Bulk email software (PadiMail)";
-const PADIMAIL_DEMO_URL = "https://padimail.padisite.com/";
-const PADIMAIL_INITIAL = {
-  projectName: "PadiMail - Bulk email software",
-  projectType: PADIMAIL_PROJECT_TYPE,
+/** Details pre-filled in the request modal so the team instantly knows this is a PadiSite Mail enquiry. */
+const PADISITE_MAIL_PROJECT_TYPE = "Bulk email software (PadiSite Mail)";
+const PADISITE_MAIL_DEMO_URL = "https://padimail.padisite.com/";
+const PADISITE_MAIL_INITIAL = {
+  projectName: "PadiSite Mail - Bulk email software",
+  projectType: PADISITE_MAIL_PROJECT_TYPE,
   description:
-    "I'd like a quote for PadiMail (bulk email software).\n\nAbout my business:\n\nApproximate number of contacts I have / emails I want to send each month:\n\nAnything specific I need:\n",
+    "I'd like a quote for PadiSite Mail (bulk email software).\n\nAbout my business:\n\nApproximate number of contacts I have / emails I want to send each month:\n\nAnything specific I need:\n",
 };
 
 function IconX({ size = 18 }: { size?: number }) {
@@ -136,8 +136,8 @@ function Check({ children }: { children: ReactNode }) {
 
 const FAQ: { q: string; a: ReactNode }[] = [
   {
-    q: "How much does PadiMail cost?",
-    a: "Every PadiMail is quoted personally, based on what your business needs. Send the short request form and we'll reply with a price within a day or two. You see the quote first and decide after.",
+    q: "How much does PadiSite Mail cost?",
+    a: "PadiSite Mail is quoted personally, based on what your business needs. Send the short request form and we'll reply with a price within a day or two. You see the quote first and decide after.",
   },
   {
     q: "Do I need technical skills to use it?",
@@ -157,11 +157,11 @@ const FAQ: { q: string; a: ReactNode }[] = [
   },
   {
     q: "Will every email reach the inbox?",
-    a: "No one can promise that, and be careful of anyone who does. Delivery depends on your sending setup and the content you send. PadiMail tracks delivery, opens and clicks so you always know how your emails are performing.",
+    a: "No one can promise that, and be careful of anyone who does. Delivery depends on your sending setup and the content you send. PadiSite Mail tracks delivery, opens and clicks so you always know how your emails are performing.",
   },
 ];
 
-export default function PadiMail() {
+export default function PadiSiteMail() {
   const [open, setOpen] = useState(false);
   const websites = useFetch<{ items: any[] }>(
     "/templates?sort=popular&page=1&limit=3",
@@ -172,7 +172,7 @@ export default function PadiMail() {
     const previous = document.title;
     // Runs after the global title effect so this page keeps its own title.
     const t = window.setTimeout(() => {
-      document.title = "PadiMail: bulk email software for your business";
+      document.title = "PadiSite Mail: bulk email software for your business";
     }, 0);
     return () => {
       window.clearTimeout(t);
@@ -201,7 +201,7 @@ export default function PadiMail() {
         <div className="relative grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full bg-brand-soft px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-brand-dark">
-              <IconMail size={14} /> PadiMail · Your personal bulk email
+              <IconMail size={14} /> PadiSite Mail · Your personal bulk email
               software
             </p>
             <h1 className="mt-5 text-balance text-4xl font-extrabold leading-[1.04] tracking-[-0.035em] sm:text-5xl lg:text-[3.4rem]">
@@ -211,9 +211,10 @@ export default function PadiMail() {
               </span>
             </h1>
             <p className="mt-5 max-w-xl text-sm leading-6 text-mute">
-              PadiMail is set up around your business, audience, and sending
-              needs. Build your opted-in list, create branded campaigns, and
-              track delivery and engagement in your own bulk email workspace.
+              PadiSite Mail is set up around your business, audience, and
+              sending needs. Build your opted-in list, create branded campaigns,
+              and track delivery and engagement in your own bulk email
+              workspace.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <button
@@ -222,7 +223,7 @@ export default function PadiMail() {
                 className={primaryBtn}
               >
                 <IconSend size={17} />
-                Get a PadiMail quote
+                Get a PadiSite Mail quote
                 <span
                   aria-hidden
                   className="transition-transform group-hover:translate-x-1"
@@ -232,7 +233,7 @@ export default function PadiMail() {
               </button>
 
               <a
-                href={PADIMAIL_DEMO_URL}
+                href={PADISITE_MAIL_DEMO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-line bg-surface px-6 text-sm font-bold transition-colors hover:border-brand/40 hover:bg-brand-soft"
@@ -245,7 +246,7 @@ export default function PadiMail() {
           <div className="relative">
             <Shot
               src="/padimail/dashboard.webp"
-              alt="PadiMail dashboard showing emails sent, delivery rate, open rate and click rate"
+              alt="PadiSite Mail dashboard showing emails sent, delivery rate, open rate and click rate"
               width={1000}
               height={1413}
               eager
@@ -365,7 +366,7 @@ export default function PadiMail() {
           scrollable
           className="relative order-2 lg:order-1"
           src="/padimail/email-builder.webp"
-          alt="PadiMail email builder with a visual editor, personalisation buttons and a finished promotional email"
+          alt="PadiSite Mail email builder with a visual editor, personalisation buttons and a finished promotional email"
           width={1000}
           height={1182}
         />
@@ -400,7 +401,7 @@ export default function PadiMail() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <button type="button" onClick={openRequest} className={primaryBtn}>
               <IconSend size={17} />
-              Get a PadiMail quote
+              Get a PadiSite Mail quote
               <span
                 aria-hidden
                 className="transition-transform group-hover:translate-x-1"
@@ -409,7 +410,7 @@ export default function PadiMail() {
               </span>
             </button>
             <a
-              href={PADIMAIL_DEMO_URL}
+              href={PADISITE_MAIL_DEMO_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-white/30 bg-white/5 px-6 text-sm font-bold text-white transition-colors hover:border-white/60 hover:bg-white/10"
@@ -431,7 +432,7 @@ export default function PadiMail() {
           {[
             {
               t: "Tell us what you need",
-              d: "Select “Get a PadiMail quote”. The form opens ready for a bulk email software enquiry; just add your details.",
+              d: "Select “Get a PadiSite Mail quote”. The form opens ready for a bulk email software enquiry; just add your details.",
             },
             {
               t: "Get your personal quote",
@@ -439,7 +440,7 @@ export default function PadiMail() {
             },
             {
               t: "Pay securely, we build",
-              d: "Pay securely, then we tailor your PadiMail setup to your business and sending needs.",
+              d: "Pay securely, then we tailor your PadiSite Mail setup to your business and sending needs.",
             },
             {
               t: "Start sending",
@@ -463,7 +464,7 @@ export default function PadiMail() {
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <button type="button" onClick={openRequest} className={primaryBtn}>
             <IconSend size={17} />
-            Get a PadiMail quote
+            Get a PadiSite Mail quote
             <span
               aria-hidden
               className="transition-transform group-hover:translate-x-1"
@@ -472,7 +473,7 @@ export default function PadiMail() {
             </span>
           </button>
           <a
-            href={PADIMAIL_DEMO_URL}
+            href={PADISITE_MAIL_DEMO_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-line bg-surface px-6 text-sm font-bold transition-colors hover:border-brand/40 hover:bg-brand-soft"
@@ -554,12 +555,13 @@ export default function PadiMail() {
           </h2>
           <p className="mt-2 text-sm leading-6 text-white/80">
             Every day without an email list is a day your customers can slip
-            away. Tell us about your business and get a personal PadiMail quote.
+            away. Tell us about your business and get a personal PadiSite Mail
+            quote.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <button type="button" onClick={openRequest} className={primaryBtn}>
               <IconSend size={17} />
-              Get a PadiMail quote
+              Get a PadiSite Mail quote
               <span
                 aria-hidden
                 className="transition-transform group-hover:translate-x-1"
@@ -568,7 +570,7 @@ export default function PadiMail() {
               </span>
             </button>
             <a
-              href={PADIMAIL_DEMO_URL}
+              href={PADISITE_MAIL_DEMO_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-white/30 bg-white/5 px-6 text-sm font-bold text-white transition-colors hover:border-white/60 hover:bg-white/10"
@@ -586,14 +588,14 @@ export default function PadiMail() {
       <CustomRequestModal
         open={open}
         onClose={() => setOpen(false)}
-        initial={PADIMAIL_INITIAL}
-        extraProjectTypes={[PADIMAIL_PROJECT_TYPE]}
-        badge="PadiMail · Bulk email software"
+        initial={PADISITE_MAIL_INITIAL}
+        extraProjectTypes={[PADISITE_MAIL_PROJECT_TYPE]}
+        badge="PadiSite Mail · Bulk email software"
         heading="Tell us about your email needs"
         descriptionLabel="Tell us about your business and what you want to send"
         descriptionPlaceholder="Your business, roughly how many contacts you have, how often you want to email them…"
         projectNameLabel="Project name"
-        submitLabel="Get a PadiMail quote"
+        submitLabel="Get a PadiSite Mail quote"
       />
     </div>
   );

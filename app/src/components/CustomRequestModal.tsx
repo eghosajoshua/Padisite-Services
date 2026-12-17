@@ -1,6 +1,6 @@
 /**
  * Custom-request modal (same form and API as the home page modal) that can be opened
- * with pre-filled details, e.g. from the PadiMail promo page.
+ * with pre-filled details, e.g. from the PadiSite Mail promo page.
  */
 import { useEffect, useState, type FormEvent } from "react";
 import { Button, Input, Modal, Textarea } from "./ui";

@@ -160,8 +160,8 @@ export function PublicLayout() {
             <NavLink to="/hosting" className={link}>
               Hosting
             </NavLink>
-            <NavLink to="/padi-mail" className={link}>
-              <span className="inline-flex items-center gap-1.5">PadiMail</span>
+            <NavLink to="/padisite-mail" className={link}>
+              <span className="inline-flex items-center gap-1.5">Mail</span>
             </NavLink>
             <NavLink to="/find-request" className={link}>
               Find my request
@@ -248,7 +248,7 @@ export function PublicLayout() {
                   { to: "/", label: "Home", end: true },
                   { to: "/domains", label: "Domains" },
                   { to: "/hosting", label: "Hosting" },
-                  { to: "/padi-mail", label: "PadiMail (bulk email)" },
+                  { to: "/padisite-mail", label: "PadiSite Mail (bulk email)" },
                   {
                     to: "/cart",
                     label: `Cart${items.length ? ` (${items.length})` : ""}`,
@@ -481,10 +481,10 @@ export function PublicLayout() {
                 </li>
                 <li>
                   <Link
-                    to="/padi-mail"
+                    to="/padisite-mail"
                     className="transition-colors hover:text-brand"
                   >
-                    PadiMail (bulk email)
+                    PadiSite Mail (bulk email)
                   </Link>
                 </li>
                 <li>

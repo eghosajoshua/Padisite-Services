@@ -265,7 +265,7 @@ export default function Marketplace() {
       </section>
 
       <Link
-        to="/padi-mail"
+        to="/padisite-mail"
         className="group relative isolate mt-4 flex flex-col gap-4 overflow-hidden rounded-xl border border-line bg-surface p-5 shadow-card transition-all hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-lg sm:flex-row sm:items-center sm:justify-between sm:px-7"
       >
         <div className="relative z-10 flex min-w-0 items-center gap-4">
@@ -274,7 +274,7 @@ export default function Marketplace() {
           </span>
           <div className="min-w-0">
             <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-brand">
-              PadiMail · Personal bulk email software
+              PadiSite Mail · Personal bulk email software
             </p>
             <p className="mt-1 font-display text-xl font-extrabold leading-snug sm:text-lg">
               Send 500,000+ emails a month.
